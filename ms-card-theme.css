@@ -1,0 +1,2654 @@
+
+/* Default (light) palette scoped to manuscript theme */
+.ms-theme {
+  /* Theme variables - using --ms- prefix for consistency */
+  --ms-bg: #f8fafc;          /* page background tint */
+  --ms-panel: #ffffff;       /* card panel */
+  --ms-panel-2: #f1f5f9;     /* subtle gradient stop */
+  --ms-text: #0f172a;        /* primary text */
+  --ms-muted: #475569;       /* secondary text */
+  --ms-border: #e2e8f0;      /* borders */
+  --ms-accent: #3b82f6;      /* links / emphasis */
+  --ms-success: #16a34a;
+  --ms-warning: #d97706;
+  --ms-danger:  #dc2626;
+  --ms-info:    #2563eb;
+  --ms-radius: 16px;
+  --ms-radius-sm: 12px;
+  --ms-shadow: 0 8px 20px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0,0,0,0.04);
+
+  /* Additional variables needed for responsive design */
+  --ms-border-secondary: #cbd5e1;
+  --ms-text-tertiary: #64748b;
+  --ms-accent-hover: #2563eb;
+  --ms-accent-indigo: #6366f1;
+  --ms-accent-indigo-hover: #4f46e5;
+  --ms-accent-green: #10b981;
+  --ms-accent-red: #ef4444;
+  --ms-accent-amber: #f59e0b;
+  --ms-transition: all 0.2s ease-in-out;
+  --ms-shadow-light: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --ms-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --ms-sidebar-width: 250px;
+  --ms-topbar-height: 60px;
+
+  /* Component sizing tokens */
+  --ms-control-h: 40px;     /* generic square controls (e.g., icon buttons) */
+  --ms-btn-h: 36px;         /* primary button height */
+  --ms-control-radius: 8px; /* compact radius for small controls */
+  --ms-chip-py: 10px;       /* chip vertical padding */
+  --ms-chip-px: 14px;       /* chip horizontal padding */
+
+  /* Elevation and layering tokens */
+  --ms-shadow-popover: 0 14px 32px rgba(0,0,0,0.16), 0 2px 10px rgba(0,0,0,0.08);
+  --ms-shadow-popover-dark: 0 20px 36px rgba(0,0,0,0.6), 0 2px 12px rgba(0,0,0,0.45);
+  --ms-z-dropdown: 1040;
+  --ms-z-modal: 2000;
+  --ms-z-backdrop: 1990;
+}
+
+/* Modern Light palette mapping for manuscript cards (inherits global tokens) */
+html:not(.dark)[data-palette="modern"] .ms-theme {
+  /* Surfaces & text */
+  --ms-bg: var(--bg-primary);
+  --ms-panel: var(--bg-card);
+  --ms-panel-2: var(--bg-secondary);
+  --ms-text: var(--text-primary);
+  --ms-muted: var(--text-secondary);
+  --ms-border: var(--border-primary);
+  /* Accents & semantics */
+  --ms-accent: var(--accent-blue);
+  --ms-accent-hover: var(--accent-blue-hover);
+  --ms-accent-indigo: var(--accent-indigo);
+  --ms-accent-indigo-hover: var(--accent-indigo-hover);
+  --ms-accent-green: var(--accent-green);
+  --ms-accent-red: var(--accent-red);
+  --ms-accent-amber: var(--accent-amber);
+  --ms-success: var(--success-500);
+  --ms-warning: var(--warning-500);
+  --ms-danger:  var(--danger-500);
+  --ms-info:    var(--info-500);
+  --ms-shadow: var(--shadow);
+}
+
+/* Light mode top bar visibility improvements (applies to all light palettes) */
+html:not(.dark) .ms-theme .manuscript-actions .view-primary {
+  /* High-contrast primary CTA in light */
+  background: linear-gradient(180deg, var(--accent-blue), var(--accent-blue-hover));
+  border-color: color-mix(in srgb, var(--accent-blue) 70%, transparent);
+  color: #ffffff;
+}
+
+html:not(.dark) .ms-theme .chip {
+  /* Subtle tinted chip background for light */
+  background: var(--ms-panel-2);
+}
+
+html:not(.dark) .ms-theme a.chip {
+  background: var(--ms-panel-2);
+}
+
+html:not(.dark) .ms-theme .chip.id .id-badge {
+  background: var(--ms-panel-2);
+}
+
+html:not(.dark) .ms-theme .status-badge {
+  /* Replace dark-oriented white overlays with light neutrals */
+  border: 1px solid var(--ms-border);
+  background: var(--ms-panel-2);
+  color: var(--ms-text);
+  box-shadow: none;
+}
+
+/* Light mode: ensure 'More Details' link is readable */
+html:not(.dark) .ms-theme .manuscript-actions .dropdown-toggle.more-details {
+  color: var(--ms-text);
+  opacity: 1;
+  border-color: var(--ms-border);
+  background: var(--ms-panel);
+}
+html:not(.dark) .ms-theme .manuscript-actions .dropdown-toggle.more-details .ellipsis {
+  color: var(--ms-muted);
+  opacity: 0.95;
+}
+html:not(.dark) .ms-theme .manuscript-actions .dropdown-toggle.more-details .label {
+  color: var(--ms-text);
+  text-decoration: none;
+}
+
+/* Status chip overrides to use semantic tokens/tints */
+html:not(.dark)[data-palette="modern"] .ms-theme .s-accepted {
+  border-color: color-mix(in srgb, var(--success-500) 55%, transparent);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--success-500) 12%, transparent),
+    color-mix(in srgb, var(--success-500) 6%, transparent)
+  );
+}
+html:not(.dark)[data-palette="modern"] .ms-theme .s-revision {
+  border-color: color-mix(in srgb, var(--warning-500) 55%, transparent);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--warning-500) 14%, transparent),
+    color-mix(in srgb, var(--warning-500) 7%, transparent)
+  );
+}
+html:not(.dark)[data-palette="modern"] .ms-theme .s-rejected {
+  border-color: color-mix(in srgb, var(--danger-500) 55%, transparent);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--danger-500) 14%, transparent),
+    color-mix(in srgb, var(--danger-500) 7%, transparent)
+  );
+}
+html:not(.dark)[data-palette="modern"] .ms-theme .s-pending {
+  border-color: color-mix(in srgb, var(--info-500) 55%, transparent);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--info-500) 12%, transparent),
+    color-mix(in srgb, var(--info-500) 6%, transparent)
+  );
+}
+
+/* Alerts use 100 tints for background, 500 for borders */
+html:not(.dark)[data-palette="modern"] .ms-theme .alert-success {
+  border-color: color-mix(in srgb, var(--success-500) 40%, transparent);
+  background: var(--success-100);
+}
+html:not(.dark)[data-palette="modern"] .ms-theme .alert-danger {
+  border-color: color-mix(in srgb, var(--danger-500) 40%, transparent);
+  background: var(--danger-100);
+}
+html:not(.dark)[data-palette="modern"] .ms-theme .alert-info {
+  border-color: color-mix(in srgb, var(--info-500) 40%, transparent);
+  background: var(--info-100);
+}
+
+/* Dark palette follows root .dark class set by the header toggle */
+.dark .ms-theme {
+  --ms-bg: #0f172a;
+  --ms-panel: #111827;
+  --ms-panel-2: #0b1220;
+  --ms-text: #e5e7eb;
+  --ms-muted: #9ca3af;
+  --ms-border: #1f2937;
+  --ms-accent: #38bdf8;
+  --ms-success: #22c55e;
+  --ms-warning: #f59e0b;
+  --ms-danger: #ef4444;
+  --ms-info: #60a5fa;
+}
+
+/* Manuscript Card Base Styles */
+.ms-theme .manuscript-card {
+  background: linear-gradient(180deg, var(--ms-panel) 0%, var(--ms-panel-2) 100%);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+  box-shadow: var(--ms-shadow), 0 0 0 1px rgba(255,255,255,0.03) inset;
+  /* Allow dropdown menus to render outside the card without being clipped */
+  overflow: visible;
+  /* Create a new stacking context to keep z-index behavior predictable */
+  isolation: isolate;
+  color: var(--ms-text);
+  margin-bottom: 28px;
+  transition: var(--ms-transition);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 320px;
+  position: relative;
+  z-index: 1; /* keep below header dropdowns */
+}
+
+/* Visual separator between stacked cards (robust: works in list and grid) */
+.ms-theme .manuscript-card:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -10px;
+  height: 2px;
+  background: rgba(255,255,255,0.12);
+  pointer-events: none;
+}
+
+.dark .ms-theme .manuscript-card:not(:last-child)::after {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 10%, rgba(255,255,255,0.18) 90%, rgba(255,255,255,0) 100%);
+}
+
+/* Manuscript Header */
+.ms-theme .manuscript-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--ms-border);
+}
+
+.ms-theme .manuscript-info,
+.ms-theme .manuscript-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ms-theme .manuscript-actions {
+  padding-right: 20px;
+}
+
+.ms-theme .manuscript-info .manu-status-date {
+  margin-left: auto;
+  color: var(--ms-muted);
+  font-size: 12px;
+}
+
+/* consolidated: removed redundant toggle base; see unified styles near 'Manuscript Actions Dropdown' */
+
+/* More Details ghost button */
+.ms-theme .manuscript-actions .dropdown-toggle.more-details {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--ms-border);
+  background: var(--ms-panel-2);
+  color: var(--ms-text);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  /* Ensure it behaves like a real button and not the square icon button */
+  width: auto;
+  height: auto;
+  line-height: 1.2;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ms-theme .manuscript-actions .dropdown-toggle.more-details:hover {
+  background: color-mix(in srgb, var(--ms-accent) 6%, var(--ms-panel-2));
+  border-color: var(--ms-border);
+  box-shadow: none;
+}
+
+.ms-theme .manuscript-actions .dropdown-toggle.more-details:focus,
+.ms-theme .manuscript-actions .dropdown-toggle.more-details:focus-visible,
+.ms-theme .manuscript-actions .dropdown-toggle.more-details:active {
+  box-shadow: none;
+  background: color-mix(in srgb, var(--ms-accent) 10%, var(--ms-panel-2));
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 1px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ms-theme .manuscript-actions .dropdown-toggle.more-details:after {
+  display: none !important;
+  content: none;
+}
+
+.ms-theme .manuscript-actions .dropdown-toggle.more-details i {
+  opacity: 0.8;
+}
+
+.ms-theme .manuscript-actions .dropdown-toggle.more-details { margin-left: 0; }
+
+.ms-theme .manuscript-actions .viewDialogBox {
+  margin-right: 40px !important;
+}
+
+.ms-theme .manuscript-actions .dropdown-toggle.more-details .ellipsis {
+  font-size: 14px;
+  line-height: 1;
+  display: inline-block;
+  opacity: .8;
+}
+
+.ms-theme .manuscript-actions .dropdown-toggle.more-details .label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+/* Dropdown menu polish for action group */
+/* consolidated: dropdown menu styles moved to unified section below */
+
+/* Dark mode: enforce readable dropdown items regardless of upstream CSS */
+/* consolidated: dark dropdown item overrides removed; unified dark styles present later */
+
+/* Status/Chip hover affordance */
+.ms-theme .chip.status:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25) inset;
+}
+
+.ms-theme .status-badge:hover {
+  filter: brightness(1.06);
+}
+
+/* Primary View button to match design */
+.ms-theme .manuscript-actions .view-primary {
+  border: 1px solid #263247;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #1e293b, #0f172a);
+  color: var(--ms-text);
+  height: 36px;
+  line-height: 1;
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.ms-theme .manuscript-actions .view-primary:hover {
+  filter: brightness(1.07);
+}
+
+/* Focus visibility */
+.ms-theme .chip:focus-visible,
+.ms-theme .manuscript-quick-actions .btn:focus-visible,
+.ms-theme .manuscript-actions .dropdown-toggle:not(.more-details):focus-visible {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 2px;
+}
+
+.ms-theme .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ms-border);
+  background: rgba(255, 255, 255, 0.03);
+  letter-spacing: 0.2px;
+  line-height: 1;
+}
+
+.ms-theme .chip .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+.ms-theme .chip .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ms-muted);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.2) inset;
+}
+
+/* Responsive styles */
+@media (min-width: 576px) {
+  .ms-theme .manuscript-grid {
+    row-gap: 22px;
+    column-gap: 16px;
+    padding: 0 15px;
+  }
+  
+  .ms-theme .manuscript-header {
+    padding: 18px 22px;
+  }
+  
+  .ms-theme .manuscript-content {
+    padding: 22px;
+  }
+  
+  .ms-theme .article-title {
+    font-size: 12px;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    max-height: calc(1.4em * 2);
+  }
+  
+  .ms-theme .info-content strong {
+    font-size: 14px;
+  }
+  
+  .ms-theme .alert-danger,
+  .ms-theme .alert-info {
+    font-size: 14px;
+    padding: 14px 18px;
+  }
+}
+
+@media (min-width: 768px) {
+  .ms-theme .manuscript-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 26px;
+    column-gap: 18px;
+    padding: 0 15px;
+  }
+  
+  .ms-theme .manuscript-header {
+    padding: 20px;
+  }
+  
+  .ms-theme .manuscript-content {
+    padding: 24px;
+  }
+  
+  .ms-theme .article-title {
+    font-size: 13px;
+    margin-bottom: 22px;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    max-height: calc(1.4em * 3);
+  }
+  
+  .ms-theme .article-infos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+  
+  .ms-theme .info-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+  
+  .ms-theme .info-content strong {
+    font-size: 15px;
+  }
+  
+  .ms-theme .info-content p {
+    font-size: 13px;
+  }
+  
+  .ms-theme .alert-danger,
+  .ms-theme .alert-info {
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  
+  .ms-theme .manuscript-number {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 860px) {
+  .ms-theme .manuscript-header {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+@media (min-width: 992px) {
+  .ms-theme .manuscript-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 30px;
+    column-gap: 20px;
+    padding: 0 20px;
+  }
+  
+  .ms-theme .manuscript-content {
+    padding: 26px;
+  }
+  
+  .ms-theme .article-title {
+    font-size: 14px;
+    margin-bottom: 24px;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    max-height: calc(1.4em * 3);
+  }
+  
+  .ms-theme .article-infos {
+    gap: 22px;
+    margin-bottom: 24px;
+  }
+  
+  .ms-theme .info-content strong {
+    font-size: 15px;
+  }
+  
+  .ms-theme .dropdown-menu .dropdown-item {
+    padding: 13px 22px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ms-theme .manuscript-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 36px;
+    column-gap: 22px;
+    padding: 0 25px;
+  }
+  
+  .ms-theme .manuscript-header {
+    padding: 22px 26px;
+  }
+  
+  .ms-theme .manuscript-content {
+    padding: 28px;
+  }
+  
+  .ms-theme .article-title {
+    font-size: 15px;
+    margin-bottom: 26px;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    max-height: calc(1.4em * 3);
+  }
+  
+  .ms-theme .article-infos {
+    gap: 24px;
+    margin-bottom: 26px;
+  }
+  
+  .ms-theme .info-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  
+  .ms-theme .info-content strong {
+    font-size: 16px;
+  }
+  
+  .ms-theme .info-content p {
+    font-size: 14px;
+  }
+  
+  .ms-theme .dropdown-menu .dropdown-item {
+    padding: 14px 24px;
+    font-size: 15px;
+  }
+  
+  .ms-theme .alert-danger,
+  .ms-theme .alert-info {
+    font-size: 16px;
+    padding: 16px 20px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .ms-theme .manuscript-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 42px;
+    column-gap: 24px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 30px;
+  }
+  
+  .ms-theme .manuscript-header {
+    padding: 24px 28px;
+  }
+  
+  .ms-theme .manuscript-content {
+    padding: 30px;
+  }
+  
+  .ms-theme .article-title {
+    font-size: 17px;
+    margin-bottom: 28px;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    max-height: calc(1.4em * 3);
+  }
+  
+  .ms-theme .article-infos {
+    gap: 26px;
+    margin-bottom: 28px;
+  }
+  
+  .ms-theme .info-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+  
+  .ms-theme .info-content strong {
+    font-size: 17px;
+  }
+}
+
+/* Tablet and below */
+@media (max-width: 768px) {
+  .ms-theme .manuscript-actions {
+    padding-right: 12px;
+  }
+
+  .ms-theme .manuscript-info .manu-status-date {
+    margin-left: 0;
+  }
+
+  .ms-theme .manuscript-actions {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .ms-theme .manuscript-header {
+    padding: 10px 12px;
+  }
+
+  .ms-theme .manuscript-actions .view-primary {
+    height: 34px;
+    padding: 7px 10px;
+  }
+
+  .ms-theme .manuscript-actions .dropdown-toggle.more-details {
+    font-size: 0.74em;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 360px) {
+  .ms-theme .manuscript-actions .view-primary {
+    height: 32px;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .ms-theme .manuscript-actions .viewDialogBox {
+    margin-right: 28px !important;
+  }
+
+  .ms-theme .manuscript-actions .dropdown-toggle.more-details .label {
+    font-size: 0.9em;
+  }
+}
+
+.ms-theme .chip i {
+  opacity: 0.85;
+}
+
+/* Spacing utility: semantic replacement for structural nth-of-type spacing
+   Usage: add `.ms-section-spacing` to the element that needs top spacing.
+   Breakpoints follow the standardized Bootstrap set (576, 768, 992, 1200, 1400).
+   Adjust values during visual QA as needed. */
+.ms-theme .ms-section-spacing {
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .ms-theme .ms-section-spacing {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .ms-theme .ms-section-spacing {
+    margin-top: 25px;
+  }
+}
+
+/* Spacing handled via `.ms-section-spacing`; legacy nth-of-type removed */
+
+@media (max-width: 767px) {
+  .ms-theme .manuscript-grid {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 575px) {
+  .ms-theme .manuscript-grid {
+    margin-top: 25px;
+  }
+  
+  .ms-theme .article-title {
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-bottom: 5px;
+    display: block;
+  }
+}
+
+/* Specific styles for iPhone XR size */
+@media (max-width: 414px) {
+  .ms-theme .manuscript-grid {
+    margin-top: 35px;
+  }
+}
+
+.ms-theme .chip.id .id-badge {
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--ms-border);
+  color: var(--ms-text);
+}
+
+.ms-theme .divider {
+  width: 1px;
+  height: 30px;
+  background: var(--ms-border);
+  margin: 0 6px;
+  opacity: 0.7;
+}
+
+/* Status colors */
+.ms-theme .chip.status {
+  position: relative;
+}
+
+.ms-theme .s-accepted {
+  /* Fallbacks for older browsers */
+  border-color: rgba(34, 197, 94, 0.55);
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.12), rgba(34, 197, 94, 0.06));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
+              0 0 0 1px rgba(34, 197, 94, 0.28) inset;
+  /* Tokenized final declarations */
+  border-color: color-mix(in srgb, var(--ms-success) 55%, transparent);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--ms-success) 12%, transparent),
+    color-mix(in srgb, var(--ms-success) 6%, transparent)
+  );
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
+              0 0 0 1px color-mix(in srgb, var(--ms-success) 28%, transparent) inset;
+}
+
+.ms-theme .s-accepted .dot {
+  background: var(--ms-success);
+}
+
+.ms-theme .s-revision {
+  /* Fallbacks for older browsers */
+  border-color: rgba(245, 158, 11, 0.55);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.07));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
+              0 0 0 1px rgba(245, 158, 11, 0.28) inset;
+  /* Tokenized final declarations */
+  border-color: color-mix(in srgb, var(--ms-warning) 55%, transparent);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--ms-warning) 14%, transparent),
+    color-mix(in srgb, var(--ms-warning) 7%, transparent)
+  );
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
+              0 0 0 1px color-mix(in srgb, var(--ms-warning) 28%, transparent) inset;
+}
+
+.ms-theme .s-revision .dot {
+  background: var(--ms-warning);
+}
+
+.ms-theme .s-rejected {
+  /* Fallbacks for older browsers */
+  border-color: rgba(239, 68, 68, 0.55);
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.14), rgba(239, 68, 68, 0.07));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
+              0 0 0 1px rgba(239, 68, 68, 0.28) inset;
+  /* Tokenized final declarations */
+  border-color: color-mix(in srgb, var(--ms-danger) 55%, transparent);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--ms-danger) 14%, transparent),
+    color-mix(in srgb, var(--ms-danger) 7%, transparent)
+  );
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
+              0 0 0 1px color-mix(in srgb, var(--ms-danger) 28%, transparent) inset;
+}
+
+.ms-theme .s-rejected .dot {
+  background: var(--ms-danger);
+}
+
+.ms-theme .s-pending {
+  /* Fallbacks for older browsers */
+  border-color: rgba(96, 165, 250, 0.55);
+  background: linear-gradient(180deg, rgba(96, 165, 250, 0.12), rgba(96, 165, 250, 0.06));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
+              0 0 0 1px rgba(96, 165, 250, 0.28) inset;
+  /* Tokenized final declarations */
+  border-color: color-mix(in srgb, var(--ms-info) 55%, transparent);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--ms-info) 12%, transparent),
+    color-mix(in srgb, var(--ms-info) 6%, transparent)
+  );
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
+              0 0 0 1px color-mix(in srgb, var(--ms-info) 28%, transparent) inset;
+}
+
+.ms-theme .s-pending .dot {
+  background: var(--ms-info);
+}
+
+.ms-theme .chip:not(.status) {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Alert */
+.ms-theme .alert-info,
+.ms-theme .alert-danger,
+.ms-theme .alert-success {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: center;
+  margin: 4px 18px 0;
+  padding: 12px 14px;
+  border-radius: var(--ms-radius-sm);
+  color: var(--ms-text);
+  position: relative;
+}
+
+/* Modern revision banner */
+.ms-theme .ms-revision-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ms-warning) 35%, transparent);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--ms-warning) 16%, transparent),
+    color-mix(in srgb, var(--ms-warning) 8%, transparent)
+  );
+}
+.dark .ms-theme .ms-revision-banner {
+  border-color: color-mix(in srgb, var(--ms-warning) 45%, transparent);
+}
+.ms-theme .ms-revision-banner .ms-rb-icon {
+  width: 32px; height: 32px; display:grid; place-items:center;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.08);
+  color: var(--ms-text);
+}
+.dark .ms-theme .ms-revision-banner .ms-rb-icon { background: rgba(255,255,255,0.06); }
+.ms-theme .ms-revision-banner .ms-rb-content { display:flex; flex-direction:column; }
+.ms-theme .ms-revision-banner .ms-rb-content strong { font-weight:800; color: var(--ms-text); }
+.ms-theme .ms-revision-banner .ms-rb-content .muted { color: var(--ms-muted); font-size: 12px; }
+
+/* Tokenized alert variants */
+.ms-theme .alert-info {
+  /* Fallbacks for older browsers */
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  background: rgba(34, 211, 238, 0.15);
+  /* Tokenized final declarations */
+  border: 1px solid color-mix(in srgb, var(--ms-info) 40%, transparent);
+  background: color-mix(in srgb, var(--ms-info) 15%, transparent);
+}
+
+.ms-theme .alert-danger {
+  /* Fallbacks for older browsers */
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.12);
+  /* Tokenized final declarations */
+  border-color: color-mix(in srgb, var(--ms-danger) 40%, transparent);
+  background: color-mix(in srgb, var(--ms-danger) 12%, transparent);
+}
+
+.ms-theme .alert-success {
+  /* Fallbacks for older browsers */
+  border-color: rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.12);
+  /* Tokenized final declarations */
+  border-color: color-mix(in srgb, var(--ms-success) 40%, transparent);
+  background: color-mix(in srgb, var(--ms-success) 12%, transparent);
+}
+
+.ms-theme .alert-info:before,
+.ms-theme .alert-danger:before,
+.ms-theme .alert-success:before {
+  content: none;
+  display: none;
+}
+
+/* Title */
+.ms-theme .article-title {
+  padding: 6px 18px 0;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1px;
+  color: var(--ms-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+  word-break: break-word;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.ms-theme .article-title.expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  max-height: none;
+  overflow: visible;
+}
+
+/* Meta grid */
+.ms-theme .article-infos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 0;
+  padding: 10px 18px 0;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.ms-theme .article-infos + .article-infos {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.ms-theme .article-infos + .article-infos .info-item {
+  border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.ms-theme .article-infos .info-item:nth-child(-n+2) {
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.ms-theme .article-infos .info-item:nth-child(n+3) {
+  border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.ms-theme .article-infos + .article-infos .info-item,
+.ms-theme .article-infos .info-item:nth-child(-n+2),
+.ms-theme .article-infos .info-item:nth-child(n+3) {
+  border-top: 1px solid var(--ms-border);
+  border-bottom: 1px solid var(--ms-border);
+  border-top-left-radius: var(--ms-radius-sm);
+  border-top-right-radius: var(--ms-radius-sm);
+  border-bottom-left-radius: var(--ms-radius-sm);
+  border-bottom-right-radius: var(--ms-radius-sm);
+}
+
+.ms-theme .article-infos .info-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-sm);
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.ms-theme .article-infos .info-item .info-icon {
+  color: var(--ms-muted);
+}
+
+.ms-theme .article-infos .info-item .info-icon i {
+  font-size: 0.7em;
+  line-height: 1;
+}
+
+.ms-theme .article-infos .info-item .info-content p {
+  margin: 0 0 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+  color: var(--ms-muted);
+  opacity: 0.9;
+}
+
+.ms-theme .article-infos .info-item .info-content strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--ms-text);
+  word-break: break-word;
+}
+
+.ms-theme .article-infos .info-item .info-content .editor-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ms-theme .status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ms-text);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35) inset, 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.ms-theme .article-infos .info-item .info-content .subtext {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ms-muted);
+}
+
+/* Tabs */
+.ms-theme .nav-tabs {
+  border-bottom: 1px solid var(--ms-border);
+  margin-bottom: 6px;
+}
+
+/* Override Bootstrap primary panel colors for dark theme inside manuscript card */
+.ms-theme .panel.panel-primary {
+  background: var(--ms-panel);
+  border-color: var(--ms-border);
+}
+
+.ms-theme .panel.panel-primary > .panel-heading {
+  background: var(--ms-panel);
+  border-color: var(--ms-border);
+  color: var(--ms-text);
+}
+
+.ms-theme .panel.panel-primary > .panel-heading .nav > li > a,
+.ms-theme .panel.panel-primary > .panel-heading .nav-tabs > li > a {
+  color: var(--ms-muted);
+}
+
+.ms-theme .panel.panel-primary > .panel-heading .nav > li.active > a,
+.ms-theme .panel.panel-primary > .panel-heading .nav > li > a:hover,
+.ms-theme .panel.panel-primary > .panel-heading .nav-tabs > li.active > a {
+  color: var(--ms-text);
+  background: transparent;
+  border: none;
+}
+
+/* Light mode: modern segmented control for Reviewer/Editor tabs */
+html:not(.dark) .ms-theme .nav-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ms-panel-2);
+  border: 1px solid var(--ms-border);
+  border-radius: 999px;
+  padding: 4px;
+  margin: 8px 18px 10px;
+}
+html:not(.dark) .ms-theme .nav-tabs > li {
+  float: none;
+  display: inline-flex;
+}
+html:not(.dark) .ms-theme .nav-tabs > li > a {
+  border: none;
+  background: transparent;
+  color: var(--ms-muted);
+  font-weight: 700;
+  letter-spacing: .2px;
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+html:not(.dark) .ms-theme .nav-tabs > li > a:hover {
+  background: color-mix(in srgb, var(--accent-blue) 8%, transparent);
+  color: var(--ms-text);
+}
+html:not(.dark) .ms-theme .nav-tabs > li.active > a,
+html:not(.dark) .ms-theme .nav-tabs > li.active > a:focus,
+html:not(.dark) .ms-theme .nav-tabs > li.active > a:hover {
+  background: var(--accent-blue);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 0 0 1px color-mix(in srgb, var(--accent-blue) 55%, transparent) inset;
+}
+html:not(.dark) .ms-theme .nav-tabs > li > a:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+/* Remove legacy underline in segmented mode */
+html:not(.dark) .ms-theme .nav-tabs > li.active > a,
+html:not(.dark) .ms-theme .nav-tabs > li > a { border-bottom: none; }
+
+.ms-theme .nav-tabs > li > a {
+  color: var(--ms-muted);
+  border: none;
+  padding: 12px 16px;
+}
+
+.ms-theme .nav-tabs > li.active > a,
+.ms-theme .nav-tabs > li > a:focus,
+.ms-theme .nav-tabs > li > a:hover {
+  color: var(--ms-text);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--ms-accent);
+}
+
+.ms-theme .nav-tabs > li > a:focus-visible {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 2px;
+}
+
+.ms-theme .tab-content > .tab-pane {
+  background: transparent;
+}
+
+.ms-theme .manuscript-content {
+  padding-bottom: 12px;
+}
+
+.ms-theme .manuscript-footer .panel {
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.ms-theme .manuscript-footer .panel .panel-body {
+  padding: 12px;
+}
+
+.ms-theme .tab-content {
+  padding: 18px;
+  color: var(--ms-text);
+}
+
+/* Review Status: summary cards */
+.ms-theme .ms-review-summary {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.ms-theme .ms-review-count {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-sm);
+  padding: 12px 16px;
+  flex: 1;
+}
+
+/* Increase specificity to ensure dark boxes even inside Bootstrap panels */
+.ms-theme .panel .ms-review-count {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--ms-border);
+}
+
+.ms-theme .ms-review-count .label {
+  font-size: 12px;
+  color: var(--ms-muted);
+  margin-bottom: 4px;
+}
+
+.ms-theme .ms-review-count .value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Review View: emphasize overall rating and comments; subtle separators */
+.ms-theme .manuscript-card .overall-rating-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--ms-text);
+  padding: 6px 10px;
+  border-radius: var(--ms-radius-sm);
+  border: 1px solid var(--ms-border);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--ms-accent) 6%, transparent),
+    transparent
+  );
+}
+
+.ms-theme .manuscript-card .overall-rating-value .unit {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ms-muted);
+  opacity: 0.95;
+}
+
+.ms-theme .manuscript-card .review-comment {
+  display: block;
+  margin: 12px 0 6px;
+  padding-left: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ms-text);
+  border-left: 3px solid color-mix(in srgb, var(--ms-accent) 55%, transparent);
+}
+
+.ms-theme .manuscript-card hr {
+  height: 1px;
+  border: none;
+  margin: 14px 0;
+  background: linear-gradient(90deg,
+    transparent,
+    color-mix(in srgb, var(--ms-border) 80%, transparent),
+    transparent
+  );
+}
+
+/* Reviewer list */
+.ms-theme .ms-reviewers {
+  display: grid;
+  gap: 12px;
+}
+
+.ms-theme .ms-reviewer {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--ms-border);
+}
+
+.ms-theme .ms-reviewer:last-child {
+  border-bottom: 0;
+}
+
+.ms-theme .ms-reviewer .muted {
+  color: var(--ms-muted);
+}
+
+/* Compact badges for reviewer status */
+.ms-theme .ms-badge {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--ms-border);
+  display: inline-flex;
+  align-items: center;
+}
+
+.ms-theme .ms-badge.ok {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.ms-theme .ms-badge.pending {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.ms-theme .ms-badge.declined {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+/* Editor Decision pane wrappers */
+.ms-theme .editor-decision-content p {
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+.ms-theme .editor-decision-content .decision-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ms-theme .editor-decision-content .feedback-item {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--ms-border);
+}
+
+.ms-theme .editor-decision-content .feedback-item:last-child {
+  border-bottom: 0;
+}
+
+.ms-theme .editor-decision-content .decision-actions,
+.ms-theme .ms-decision-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ms-theme .muted {
+  color: var(--ms-muted);
+}
+
+.ms-theme .manuscript-content > .row {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+}
+
+.ms-theme .manuscript-content > .row:first-child {
+  margin-top: 0;
+}
+
+.ms-theme .manuscript-content .col-md-12 {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+/* Quick actions */
+.ms-theme .manuscript-quick-actions .btn {
+  border: 1px solid var(--ms-border);
+  border-radius: 12px;
+  background: var(--ms-panel);
+  color: var(--ms-text);
+  height: 36px;
+  line-height: 1;
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ms-theme .manuscript-quick-actions .btn.btn-primary {
+  background: linear-gradient(180deg, var(--ms-panel), var(--ms-panel-2));
+  border-color: var(--ms-border);
+}
+
+.ms-theme .manuscript-quick-actions .btn:hover {
+  filter: brightness(1.07);
+}
+
+/* ID chip as link */
+.ms-theme a.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ms-border);
+  background: rgba(255, 255, 255, 0.03);
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  color: var(--ms-text);
+}
+
+.ms-theme a.chip:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ms-theme .chip.id .mono {
+  font-weight: 650;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .ms-theme .manuscript-header {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-theme .article-infos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .ms-theme .manuscript-header {
+    padding: 14px;
+  }
+
+  .ms-theme .chip {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .ms-theme .status-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+
+  .ms-theme a.chip {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .ms-theme .article-title {
+    padding: 14px 14px 5px;
+    font-size: 15px;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .ms-theme .article-infos {
+    padding: 14px 14px 0;
+    column-gap: 12px;
+    row-gap: 12px;
+    margin-top: 0;
+  }
+
+  .ms-theme .tab-content {
+    padding: 14px;
+  }
+
+  .ms-theme .manuscript-header {
+    gap: 8px;
+  }
+
+  .ms-theme .manuscript-actions {
+    gap: 8px;
+  }
+
+  .ms-theme .manuscript-actions .view-primary {
+    height: 34px;
+    padding: 7px 10px;
+  }
+
+  .ms-theme .manuscript-header {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    align-items: center;
+  }
+
+  .ms-theme .manuscript-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ms-theme .manuscript-info .chip.status {
+    order: 2;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .ms-theme .manuscript-info .chip.status strong {
+    display: inline-block;
+    text-align: center;
+  }
+
+
+  .ms-theme .manuscript-actions .viewDialogBox {
+    display: none !important;
+  }
+}
+
+/* Dropdown menu in dark theme scope */
+.ms-theme .dropdown-menu {
+  background: var(--ms-panel-2);
+  border: 1px solid var(--ms-border);
+  border-radius: 12px;
+  box-shadow: var(--ms-shadow-popover);
+}
+
+.ms-theme .dropdown-menu > li > a {
+  color: var(--ms-text);
+}
+
+.ms-theme .dropdown-menu > li > a:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--ms-text);
+}
+
+/* Reviewer status pills (Bootstrap labels) */
+.ms-theme .label {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+
+.ms-theme .label-success {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.35);
+  color: #a7f3d0;
+}
+
+.ms-theme .label-warning {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fde68a;
+}
+
+.ms-theme .label-danger {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fecaca;
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .ms-theme *,
+  .ms-theme *:before,
+  .ms-theme *:after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .ms-theme .manuscript-card:hover {
+    transform: none;
+  }
+  
+  .ms-theme .manuscript-card.skeleton {
+    animation: none;
+  }
+}
+
+/* High DPI/Retina displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .ms-theme .manuscript-card {
+    border-width: 0.5px;
+  }
+  
+  .ms-theme .manuscript-header {
+    border-bottom-width: 0.5px;
+  }
+  
+  .ms-theme .info-icon {
+    border-radius: 10px;
+  }
+  
+  .ms-theme .manuscript-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Landscape orientation for mobile devices */
+@media (max-width: 767px) and (orientation: landscape) {
+  .ms-theme .manuscript-grid {
+    row-gap: 16px;
+    column-gap: 12px;
+    padding: 0 10px;
+  }
+  
+  .ms-theme .manuscript-card {
+    min-height: 280px;
+  }
+  
+  .ms-theme .manuscript-header {
+    padding: 14px 16px;
+  }
+  
+  .ms-theme .manuscript-content {
+    padding: 16px;
+  }
+  
+  .ms-theme .article-title {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  
+  .ms-theme .article-infos {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  
+  .ms-theme .info-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  
+  .ms-theme .info-content strong {
+    font-size: 13px;
+  }
+  
+  .ms-theme .info-content p {
+    font-size: 12px;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .ms-theme .manuscript-card {
+    border: 2px solid var(--ms-text);
+  }
+  
+  .ms-theme .manuscript-header {
+    border-bottom: 2px solid var(--ms-text);
+  }
+  
+  .ms-theme .alert-danger {
+    border: 2px solid #b91c1c;
+  }
+  
+  .ms-theme .alert-info {
+    border: 2px solid #1d4ed8;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .ms-theme .manuscript-card:hover {
+    transform: none;
+    box-shadow: var(--ms-shadow);
+  }
+  
+  .ms-theme .manuscript-actions .dropdown-toggle:hover {
+    background: var(--ms-bg);
+    color: var(--ms-text);
+    border-color: var(--ms-border);
+  }
+  
+  .ms-theme .dropdown-menu .dropdown-item:hover {
+    background: none;
+  }
+  
+  .ms-theme .manuscript-actions .dropdown-toggle:active {
+    background: var(--ms-accent);
+    color: white;
+    border-color: var(--ms-accent);
+  }
+  
+  .ms-theme .dropdown-menu .dropdown-item:active {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--ms-accent);
+  }
+}
+
+/* Dark mode overrides within ms-theme */
+/* Removed prefers-color-scheme override; we rely on the explicit .dark class */
+
+/* Container for manuscript grid */
+.ms-theme .manuscript-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  row-gap: 28px;
+  column-gap: 16px;
+  padding: 0 12px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* When inside grid, rely on grid gaps only */
+.ms-theme .manuscript-grid .manuscript-card {
+  margin-bottom: 0;
+}
+
+/* Manuscript Number */
+.ms-theme .manuscript-number {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ms-text);
+  text-decoration: none;
+  padding: 8px 12px;
+  margin: -8px -12px;
+  border-radius: 6px;
+  transition: var(--ms-transition);
+  display: inline-block;
+}
+
+.ms-theme .manuscript-number:hover {
+  color: var(--ms-accent);
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* Header text: number link vs plain status */
+.ms-theme .manuscript-number .manu-number {
+  font-weight: 600;
+  font-size: inherit;
+}
+
+.ms-theme .manu-status-inline {
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--ms-muted);
+  display: inline;
+}
+
+.ms-theme .manu-status-date {
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--ms-muted);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+/* Manuscript Actions Dropdown */
+.ms-theme .manuscript-actions .dropdown-toggle {
+  width: var(--ms-control-h);
+  height: var(--ms-control-h);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ms-control-radius);
+  font-size: 18px;
+  background: var(--ms-bg);
+  border: 1px solid var(--ms-border);
+  color: var(--ms-text);
+  cursor: pointer;
+  transition: var(--ms-transition);
+  position: relative;
+}
+
+/* Reset icon-button sizing for the textual 'More Details' control */
+.ms-theme .manuscript-actions .dropdown-toggle.more-details {
+  width: auto;
+  height: auto;
+}
+
+
+.dark .ms-theme .manuscript-actions .dropdown-toggle {
+  background: var(--ms-panel-2);
+}
+
+.ms-theme .manuscript-actions .dropdown-toggle:hover {
+  background: var(--ms-panel-2);
+  color: var(--ms-text);
+  border-color: var(--ms-border);
+}
+
+.ms-theme .manuscript-actions .dropdown {
+  position: relative;
+}
+
+.ms-theme .manuscript-actions .dropdown-menu {
+  position: absolute;
+  right: 0 !important;
+  top: 100%;
+  margin-top: 8px;
+  min-width: 260px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.14);
+  box-shadow: 0 14px 32px rgba(0,0,0,0.16), 0 2px 10px rgba(0,0,0,0.08);
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: saturate(140%) blur(6px);
+  -webkit-backdrop-filter: saturate(140%) blur(6px);
+  display: none;
+  z-index: var(--ms-z-dropdown, 1050);
+  padding: 8px;
+  /* Vertical, single-column, scrollable on overflow */
+  max-height: 70vh;
+  overflow: auto;
+  column-count: 1;
+  column-gap: 0;
+  -moz-column-count: 1;
+  -moz-column-gap: 0;
+  -webkit-column-count: 1;
+  -webkit-column-gap: 0;
+  /* Override Bootstrap's default left alignment */
+  left: auto !important;
+  transition: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+/* Caret pointing to the toggle button */
+.ms-theme .manuscript-actions .dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 16px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-left: 1px solid rgba(0,0,0,0.08);
+  border-top: 1px solid rgba(0,0,0,0.08);
+  transform: rotate(45deg);
+}
+
+/* Caret when flipped horizontally (align to left) */
+.ms-theme .manuscript-actions .dropdown-menu.flip-left::before {
+  right: auto;
+  left: 16px;
+}
+
+/* Caret when opening upward: place at bottom edge */
+.ms-theme .manuscript-actions .dropdown-menu.drop-up::before {
+  top: auto;
+  bottom: -6px;
+  transform: rotate(225deg);
+}
+
+.dark .ms-theme .manuscript-actions .dropdown-menu {
+  background: rgba(23, 30, 38, 0.92);
+  border-color: rgba(255,255,255,0.14);
+  box-shadow: var(--ms-shadow-popover-dark);
+}
+
+.dark .ms-theme .manuscript-actions .dropdown-menu::before {
+  border-left-color: rgba(255,255,255,0.08);
+  border-top-color: rgba(255,255,255,0.08);
+}
+
+/* Ensure compatibility with Bootstrap 3 */
+.ms-theme .manuscript-actions .dropdown.open > .dropdown-menu {
+  display: block;
+  transition: none !important;
+}
+
+/* Attention ring when the menu is open */
+.ms-theme .manuscript-actions .dropdown.open > .dropdown-menu {
+  box-shadow: var(--ms-shadow-popover), inset 0 0 0 1px var(--ms-accent);
+}
+
+.dark .ms-theme .manuscript-actions .dropdown.open > .dropdown-menu {
+  box-shadow: var(--ms-shadow-popover-dark), inset 0 0 0 1px var(--ms-accent);
+}
+
+/* Global fallback (no .ms-theme wrapper): ensure dropdowns still open */
+.dropdown.open > .dropdown-menu { display: block; }
+
+/* Global z-index safety to keep menus above nearby content */
+.dropdown-menu { z-index: var(--ms-z-dropdown, 1040); }
+
+/* Global fallback: positioning and containment so menus align correctly */
+.dropdown { position: relative; }
+.dropdown-menu { position: absolute; right: 0 !important; top: 100%; margin-top: 8px; }
+
+/* Prevent clipping of menus next to cards when theme wrapper is absent */
+.manuscript-card { overflow: visible; }
+
+/* Menu items: modern, touch-friendly */
+.ms-theme .manuscript-actions .dropdown-menu > li {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  -moz-column-break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ms-theme .manuscript-actions .dropdown-menu > li + li {
+  margin-top: 4px;
+}
+
+.ms-theme .manuscript-actions .dropdown-menu > li > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--ms-text);
+  white-space: nowrap;
+}
+
+.dark .ms-theme .manuscript-actions .dropdown-menu > li > a {
+  color: var(--ms-muted);
+}
+
+.ms-theme .manuscript-actions .dropdown-menu > li > a:hover,
+.ms-theme .manuscript-actions .dropdown-menu > li > a:focus {
+  background: rgba(59,130,246,0.12);
+  color: var(--ms-accent);
+  text-decoration: none;
+}
+
+.dark .ms-theme .manuscript-actions .dropdown-menu > li > a:hover,
+.dark .ms-theme .manuscript-actions .dropdown-menu > li > a:focus {
+  background: rgba(93, 156, 255, 0.16);
+}
+
+/* Icon spacing for Ionicons/FontAwesome inside items */
+.ms-theme .manuscript-actions .dropdown-menu > li > a i,
+.ms-theme .manuscript-actions .dropdown-menu > li > a .fa,
+.ms-theme .manuscript-actions .dropdown-menu > li > a .ion {
+  font-size: 16px;
+  width: 18px;
+  text-align: center;
+}
+
+/* Force single-column layout on all breakpoints for a modern vertical menu */
+@media (min-width: 992px) {
+  .ms-theme .manuscript-actions .dropdown-menu {
+    -webkit-column-count: 1 !important;
+    -moz-column-count: 1 !important;
+    column-count: 1 !important;
+    min-width: 280px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .ms-theme .manuscript-actions .dropdown-menu {
+    -webkit-column-count: 1 !important;
+    -moz-column-count: 1 !important;
+    column-count: 1 !important;
+    min-width: 300px;
+  }
+}
+
+/* Tighter, modern item spacing */
+.ms-theme .manuscript-actions .dropdown-menu > li + li {
+  margin-top: 2px;
+}
+
+.ms-theme .manuscript-actions .dropdown-menu > li > a {
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+/* Sidebar positioning for mobile devices */
+@media (max-width: 767px) {
+  .ms-theme .main-sidebar {
+    position: absolute;
+    top: var(--ms-topbar-height);
+    height: calc(100vh - var(--ms-topbar-height));
+    overflow-y: auto;
+    z-index: 1030;
+  }
+}
+
+/* Dropdown Items */
+.ms-theme .dropdown-menu .dropdown-item {
+  display: block;
+  padding: 12px 20px;
+  color: var(--ms-text);
+  text-decoration: none;
+  transition: var(--ms-transition);
+  word-break: break-word;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.ms-theme .dropdown-menu .dropdown-item:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--ms-accent);
+}
+
+/* Edge-aware flipping: horizontally align to left when near viewport right edge */
+.ms-theme .manuscript-actions .dropdown-menu.flip-left {
+  left: 0;
+  right: auto;
+}
+
+/* Vertical flip: open upward when near bottom edge */
+.ms-theme .manuscript-actions .dropdown-menu.drop-up {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+/* Also neutralize transitions on menu items/links to avoid slide-in effects */
+.ms-theme .manuscript-actions .dropdown-menu > li,
+.ms-theme .manuscript-actions .dropdown-menu > li > a {
+  transition: none !important;
+  transform: none !important;
+}
+
+/* Hard kill any transitions/animations within the actions dropdown scope */
+.ms-theme .manuscript-actions .dropdown,
+.ms-theme .manuscript-actions .dropdown * {
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Ensure Bootstrap modals always overlay card UI */
+.ms-theme .modal {
+  z-index: var(--ms-z-modal) !important;
+}
+
+.ms-theme .modal-backdrop {
+  z-index: var(--ms-z-backdrop) !important;
+}
+
+/* Dark mode specific enhancements */
+.dark .ms-theme .manuscript-card {
+  background: linear-gradient(180deg, var(--ms-panel) 0%, var(--ms-panel-2) 100%);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.06) inset, 0 0 0 1px rgba(0,0,0,0.6);
+  border-color: rgba(255,255,255,0.08);
+}
+
+.dark .ms-theme .manuscript-header {
+  background: var(--ms-panel);
+}
+
+.dark .ms-theme .info-icon {
+  background: var(--ms-panel);
+}
+
+.dark .ms-theme .dropdown-menu .dropdown-item:hover {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+/* Accessibility Focus States */
+.ms-theme .manuscript-card:focus-within {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 2px;
+}
+
+.ms-theme .manuscript-number:focus {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 2px;
+}
+
+.ms-theme .manuscript-actions .dropdown-toggle:focus {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 2px;
+}
+
+.ms-theme .dropdown-menu .dropdown-item:focus {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--ms-accent);
+  outline: none;
+}
+
+/* Loading States */
+.ms-theme .manuscript-card.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.ms-theme .manuscript-grid:empty::before {
+  content: "No manuscripts found";
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ms-muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.ms-theme .manuscript-card.skeleton {
+  background: linear-gradient(90deg, var(--ms-panel-2) 25%, var(--ms-panel) 50%, var(--ms-panel-2) 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .ms-theme .manuscript-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  
+  .ms-theme .manuscript-card {
+    box-shadow: none;
+    border: 1px solid #000;
+    break-inside: avoid;
+  }
+  
+  .ms-theme .manuscript-actions {
+    display: none;
+  }
+  
+  .ms-theme .manuscript-header {
+    background: none;
+    border-bottom: 1px solid #000;
+  }
+  
+  .ms-theme .manuscript-grid {
+    margin-top: 0;
+  }
+}
+
+/* Tablet-only enhancements: iPad width range */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .ms-theme .article-title {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    max-height: calc(1.4em * 4);
+  }
+}
+
+/* Container queries fallback (if not supported) */
+.ms-theme .manuscript-card.narrow .article-infos {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ms-theme .manuscript-card.narrow .article-title {
+  font-size: 16px;
+}
+
+.ms-theme .manuscript-card.wide .article-infos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ms-theme .manuscript-card.wide .article-title {
+  font-size: 20px;
+}
+
+/* -------------------------------------------------------------
+   Global Modal Contract (token-based, no HTML changes required)
+   Applies to all Bootstrap modals across the app
+   ------------------------------------------------------------- */
+.modal .modal-content,
+.modal .modal-contentMS {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal .modal-header,
+.modal .modal-footer {
+  background: var(--bg-card);
+  border-color: var(--border-primary);
+  padding: 12px 18px;
+}
+
+.modal .modal-title {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.modal .modal-body,
+.modal .modal-bodyMS {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* Buttons */
+.modal .btn { border-radius: var(--radius-sm); }
+.modal .btn-default {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+}
+
+/* Minimal functional helpers (replaces inline styles in inventory modal) */
+.modal #formError { display: none; }
+.modal .fileUpload { display: none; }
+
+/* -------------------------------------------------------------
+   File Inventory Modal (migrated from inline styles)
+   Scoped to .modal .modal-bodyMS to avoid conflicts
+   ------------------------------------------------------------- */
+.modal .modal-bodyMS { background: var(--bg-card); }
+.modal .modal-bodyMS > .row > .col-md-12 { padding: 0 32px; }
+
+/* Tables */
+.modal .modal-bodyMS .custom-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.modal .modal-bodyMS .custom-table,
+.modal .modal-bodyMS .custom-table > thead > tr > th,
+.modal .modal-bodyMS .custom-table > tbody > tr > td,
+.modal .modal-bodyMS .custom-table > tfoot > tr > td {
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  border-color: var(--border-primary);
+}
+.modal .modal-bodyMS .table { background-color: var(--bg-card); }
+.modal .modal-bodyMS .custom-table > thead > tr,
+.modal .modal-bodyMS .custom-table > tbody > tr,
+.modal .modal-bodyMS .custom-table > tfoot > tr {
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+}
+.modal .modal-bodyMS .custom-table thead th,
+.modal .modal-bodyMS .custom-table tr.dark th {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  font-size: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-primary);
+}
+.modal .modal-bodyMS .custom-table th,
+.modal .modal-bodyMS .custom-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-primary);
+  vertical-align: top;
+}
+.modal .modal-bodyMS .custom-table td { color: var(--text-secondary); font-size: 13px; }
+.modal .modal-bodyMS .custom-table tr:last-child td { border-bottom: none; }
+.modal .modal-bodyMS .custom-table tbody tr:hover td { background: transparent; }
+.modal .modal-bodyMS .custom-table tbody tr:hover td:first-child { background: color-mix(in oklab, var(--accent-blue) 2.5%, transparent); }
+.dark .modal .modal-bodyMS .custom-table tbody tr:hover td,
+.dark .modal .modal-bodyMS .custom-table tbody tr:hover td:first-child { background: transparent !important; }
+/* Also neutralize Bootstrap table hover colors */
+.modal .modal-bodyMS .table-hover > tbody > tr:hover > td,
+.modal .modal-bodyMS .table-hover > tbody > tr:hover > th { background-color: transparent; color: inherit; }
+.dark .modal .modal-bodyMS .table-hover > tbody > tr:hover > td,
+.dark .modal .modal-bodyMS .table-hover > tbody > tr:hover > th { background-color: transparent !important; color: inherit !important; }
+/* Neutralize Bootstrap active/selected states */
+.modal .modal-bodyMS .custom-table > tbody > tr.active > td,
+.modal .modal-bodyMS .custom-table > tbody > tr.active > th,
+.modal .modal-bodyMS .custom-table > tbody > tr > td.active,
+.modal .modal-bodyMS .custom-table > tbody > tr > th.active {
+  background-color: var(--bg-card) !important;
+  color: var(--text-secondary) !important;
+}
+.modal .modal-bodyMS .custom-table th:last-child,
+.modal .modal-bodyMS .custom-table td:last-child { text-align: center; }
+.modal .modal-bodyMS .custom-table td > div { padding-left: 12px; }
+.modal .modal-bodyMS .custom-table td:last-child > div { padding-top: 4px; }
+.modal .modal-bodyMS .custom-table td:nth-child(2) > span { display: block; padding-top: 12px; }
+
+/* Typography */
+.modal .modal-bodyMS .primary-text--color { color: var(--text-primary); font-size: 16px; margin-bottom: 0; font-weight: 600; }
+.modal .modal-bodyMS .btn.primary-text--color { font-weight: 600; }
+
+/* Actions and buttons */
+.modal .modal-bodyMS .saveFile,
+.modal .modal-bodyMS .editFile { float: right; margin-top: -4px; }
+.modal .modal-bodyMS .custom-table td:nth-child(3) > div {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Chips & subtle text */
+.modal .modal-bodyMS .section-subtle { margin: 2px 0 12px; color: var(--text-tertiary); font-size: 12px; }
+.modal .modal-bodyMS .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.modal .modal-bodyMS .chip-muted { opacity: 0.88; }
+.modal .modal-bodyMS .chip .chip-icon { font-size: 12px; opacity: 0.9; }
+.modal .btn-default:hover,
+.modal .btn-default:focus {
+  background: var(--accent-blue);
+  color: var(--text-on-accent, #fff);
+  border-color: var(--accent-blue);
+}
+/* Dark mode: stronger base for .btn-default inside modal body */
+.dark .modal .modal-bodyMS .btn.btn-default {
+  background: color-mix(in oklab, var(--text-primary) 10%, var(--bg-card));
+  color: var(--text-primary);
+  border-color: color-mix(in oklab, var(--text-primary) 22%, var(--border-primary));
+}
+.dark .modal .modal-bodyMS .btn.btn-default:hover,
+.dark .modal .modal-bodyMS .btn.btn-default:focus {
+  background: var(--accent-blue);
+  color: var(--text-on-accent, #fff);
+  border-color: var(--accent-blue);
+}
+.modal .btn-primary {
+  background: var(--accent-indigo);
+  border: 1px solid var(--accent-indigo);
+  color: #fff;
+}
+.modal .btn-danger {
+  background: var(--danger, #ef4444);
+  border: 1px solid var(--danger, #ef4444);
+  color: var(--text-on-danger, #fff);
+}
+.modal .btn-primary:hover,
+.modal .btn-primary:focus {
+  background: var(--accent-indigo-hover);
+  border-color: var(--accent-indigo-hover);
+}
+
+/* Disabled buttons — keep contrast in dark mode, remove Bootstrap opacity */
+.modal .modal-bodyMS .btn:disabled,
+.modal .modal-bodyMS .btn.disabled,
+.modal .modal-bodyMS fieldset[disabled] .btn {
+  opacity: 1 !important; /* ensure readability */
+  filter: none !important;
+  background: color-mix(in oklab, var(--text-primary) 6%, var(--bg-card)) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-primary) !important;
+  cursor: not-allowed;
+}
+.modal .modal-bodyMS .btn-default:disabled,
+.modal .modal-bodyMS .btn-default.disabled,
+.modal .modal-bodyMS fieldset[disabled] .btn-default { /* keep visible label */
+  background: color-mix(in oklab, var(--text-primary) 6%, var(--bg-card)) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-primary) !important;
+}
+.modal .modal-bodyMS .btn-primary:disabled,
+.modal .modal-bodyMS .btn-primary.disabled,
+.modal .modal-bodyMS fieldset[disabled] .btn-primary {
+  background: color-mix(in oklab, var(--accent-indigo) 30%, var(--bg-card)) !important;
+  border-color: color-mix(in oklab, var(--accent-indigo) 35%, var(--bg-card)) !important;
+  color: var(--text-on-accent, #fff) !important;
+}
+
+/* Form controls */
+.modal .form-control {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+}
+
+/* Tables */
+.modal .table { background: var(--bg-card); color: var(--text-primary); }
+.modal .table > thead > tr > th,
+.modal .table > tbody > tr > th,
+.modal .table > tfoot > tr > th,
+.modal .table > thead > tr > td,
+.modal .table > tbody > tr > td,
+.modal .table > tfoot > tr > td {
+  border-color: var(--border-primary);
+}
+.modal .table-hover > tbody > tr:hover > td,
+.modal .table-hover > tbody > tr:hover > th {
+  background-color: var(--bg-hover, color-mix(in srgb, var(--accent-blue) 4%, transparent));
+}
+.dark .modal .table-hover > tbody > tr:hover > td,
+.dark .modal .table-hover > tbody > tr:hover > th {
+  background-color: transparent !important;
+}
+
+/* Alerts - variants centralized elsewhere; ensure shape + base border */
+.modal .alert {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow);
+}
+
+/* Badges/labels (keep subtle, tokenized) */
+.modal .badge,
+.modal .label {
+  border-radius: var(--radius-sm);
+}
+
+/* -------------------------------------------------------------
+   Review View: scoped utilities and headings
+   ------------------------------------------------------------- */
+.ms-theme .review-view-page .page-title {
+  margin: 0 0 14px;
+  color: var(--ms-text);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* Section spacing helper (used around rows/sections) */
+.ms-theme .review-view-page .ms-section-spacing {
+  margin: 8px 0 0;
+}
+
+/* Section header with icon + title */
+.ms-theme .review-view-page .section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--ms-text);
+}
+.ms-theme .review-view-page .section-title .icon {
+  color: var(--ms-muted);
+}
+.ms-theme .review-view-page .section-title h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Subtle pill used for small labels like "Overall Rating" */
+.ms-theme .review-view-page .status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--ms-border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--ms-muted);
+  background: rgba(255, 255, 255, 0.03);
+  letter-spacing: 0.2px;
+}
+
+/* -------------------------------------------------------------
+   Review View: rv-* scoped components and utilities
+   These styles are strictly scoped to the review view page to
+   avoid any global side effects. They rely on --ms-* tokens.
+   ------------------------------------------------------------- */
+.ms-theme .review-view-page .rv-card {
+  background: linear-gradient(180deg, var(--ms-panel) 0%, var(--ms-panel-2) 100%);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+  box-shadow: var(--ms-shadow);
+  color: var(--ms-text);
+}
+
+.ms-theme .review-view-page .rv-card:hover {
+  border-color: var(--ms-border-secondary);
+  box-shadow: var(--ms-shadow-light);
+}
+
+.ms-theme .review-view-page .rv-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--ms-border);
+}
+
+.ms-theme .review-view-page .rv-title {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ms-text);
+  word-break: break-word;
+}
+
+.ms-theme .review-view-page .rv-subtitle {
+  margin-top: 6px;
+  color: var(--ms-muted);
+  font-size: 12px;
+}
+
+.ms-theme .review-view-page .rv-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ms-theme .review-view-page .rv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--ms-chip-py) var(--ms-chip-px);
+  border: 1px solid var(--ms-border);
+  border-radius: 999px;
+  background: var(--ms-panel-2);
+  color: var(--ms-text);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ms-theme .review-view-page .rv-chip .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+.ms-theme .review-view-page .rv-chip .muted { color: var(--ms-muted); }
+
+.ms-theme .review-view-page .rv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--ms-border);
+  border-radius: 999px;
+  background: var(--ms-panel-2);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: .2px;
+}
+.ms-theme .review-view-page .rv-pill .score {
+  font-size: 16px;
+}
+.ms-theme .review-view-page .rv-pill.good {
+  border-color: color-mix(in srgb, var(--ms-success) 50%, transparent);
+  background: color-mix(in srgb, var(--ms-success) 10%, transparent);
+  color: var(--ms-text);
+}
+.ms-theme .review-view-page .rv-pill.accept {
+  border-color: color-mix(in srgb, var(--ms-warning) 50%, transparent);
+  background: color-mix(in srgb, var(--ms-warning) 10%, transparent);
+  color: var(--ms-text);
+}
+.ms-theme .review-view-page .rv-pill.poor {
+  border-color: color-mix(in srgb, var(--ms-danger) 50%, transparent);
+  background: color-mix(in srgb, var(--ms-danger) 10%, transparent);
+  color: var(--ms-text);
+}
+
+.ms-theme .review-view-page .rv-body { padding: 18px; }
+
+.ms-theme .review-view-page .rv-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+@media (min-width: 768px) {
+  .ms-theme .review-view-page .rv-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+
+@media (min-width: 1024px) {
+  .ms-theme .review-view-page .rv-title { font-size: 24px; }
+}
+
+.ms-theme .review-view-page .rv-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--ms-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.ms-theme .review-view-page .rv-section-title .icon { color: var(--ms-muted); }
+
+/* Key/value definition list */
+.ms-theme .review-view-page .rv-kv { margin: 0; }
+.ms-theme .review-view-page .rv-kv dt {
+  color: var(--ms-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  margin-top: 8px;
+}
+.ms-theme .review-view-page .rv-kv dd {
+  margin-left: 0;
+  font-weight: 700;
+  color: var(--ms-text);
+}
+.ms-theme .review-view-page .rv-kv a { color: var(--ms-accent); }
+.ms-theme .review-view-page .rv-kv a:hover { color: var(--ms-accent-hover); text-decoration: underline; }
+
+/* Ratings table */
+.ms-theme .review-view-page .rv-ratings {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+  overflow: hidden;
+}
+.ms-theme .review-view-page .rv-ratings th,
+.ms-theme .review-view-page .rv-ratings td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ms-border);
+  vertical-align: top;
+}
+.ms-theme .review-view-page .rv-ratings tr:last-child td { border-bottom: none; }
+.ms-theme .review-view-page .rv-ratings th { color: var(--ms-muted); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+.ms-theme .review-view-page .rv-ratings tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--ms-border) 12%, transparent); }
+.ms-theme .review-view-page .rv-ratings tbody tr:hover td { background: color-mix(in srgb, var(--ms-accent) 6%, transparent); }
+.ms-theme .review-view-page .rv-ratings td .score.good {
+  background: color-mix(in srgb, var(--ms-success) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ms-success) 45%, transparent);
+  border-radius: 8px;
+  padding: 4px 8px;
+  display: inline-block;
+}
+.ms-theme .review-view-page .rv-ratings td .score.accept {
+  background: color-mix(in srgb, var(--ms-warning) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ms-warning) 45%, transparent);
+  border-radius: 8px;
+  padding: 4px 8px;
+  display: inline-block;
+}
+.ms-theme .review-view-page .rv-ratings td .score.poor {
+  background: color-mix(in srgb, var(--ms-danger) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ms-danger) 45%, transparent);
+  border-radius: 8px;
+  padding: 4px 8px;
+  display: inline-block;
+}
+
+/* Comments */
+.ms-theme .review-view-page .rv-comment {
+  background: var(--ms-panel-2);
+  border: 1px dashed var(--ms-border);
+  border-radius: var(--ms-radius-sm);
+  padding: 14px;
+  color: var(--ms-text);
+}
+.ms-theme .review-view-page .rv-empty { color: var(--ms-muted); font-style: italic; }
+
+/* Attachments */
+.ms-theme .review-view-page .rv-files { list-style: none; padding: 0; margin: 0; }
+.ms-theme .review-view-page .rv-files li { margin: 6px 0; }
+.ms-theme .review-view-page .rv-files a { color: var(--ms-accent); text-decoration: none; }
+.ms-theme .review-view-page .rv-files a:hover { color: var(--ms-accent-hover); text-decoration: underline; }
+
+/* Minor utilities */
+.ms-theme .review-view-page .rv-muted { color: var(--ms-muted); }
+.ms-theme .review-view-page .rv-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+.ms-theme .review-view-page .rv-nowrap { white-space: nowrap; }
+
+/* Hide legacy content header on this page */
+.ms-theme .review-view-page .content-header { display: none; }
+
+/* -------------------------------------------------------------
+   Review View: missing utilities and element styles (markup parity)
+   ------------------------------------------------------------- */
+/* Header subline and meta row */
+.ms-theme .review-view-page .rv-sub { margin: 4px 0 10px; color: var(--ms-muted); }
+.ms-theme .review-view-page .rv-meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+/* Ensure long titles wrap and main area flexes */
+.ms-theme .review-view-page .rv-head-main { flex: 1 1 auto; min-width: 0; }
+
+/* Decision area on the right in header */
+.ms-theme .review-view-page .rv-decision { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.ms-theme .review-view-page .rv-hint { font-size: 12px; color: var(--ms-muted); }
+
+/* Padding utilities */
+.ms-theme .review-view-page .rv-pad { padding: 14px 16px; }
+.ms-theme .review-view-page .rv-pad-lg { padding: 18px; }
+
+/* Divider */
+.ms-theme .review-view-page .rv-divider { height: 1px; background: var(--ms-border); margin: 12px 0; opacity: .7; }
+
+/* Timeline */
+.ms-theme .review-view-page .rv-timeline { display: flex; flex-direction: column; gap: 10px; }
+.ms-theme .review-view-page .rv-t-item { display: flex; align-items: flex-start; gap: 10px; }
+.ms-theme .review-view-page .rv-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ms-accent); margin-top: 6px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--ms-accent) 22%, transparent); }
+.ms-theme .review-view-page .rv-dot.rv-warn { background: var(--ms-warning); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ms-warning) 22%, transparent); }
+.ms-theme .review-view-page .rv-t-item .label { font-weight: 700; color: var(--ms-text); }
+.ms-theme .review-view-page .rv-t-item .date { color: var(--ms-muted); font-size: 12px; }
+
+/* Ratings: use rv-score class from markup */
+.ms-theme .review-view-page .rv-ratings th:first-child { width: 65%; }
+.ms-theme .review-view-page .rv-score { text-align: left; }
+.ms-theme .review-view-page .rv-score.good { background: color-mix(in srgb, var(--ms-success) 12%, transparent); border: 1px solid color-mix(in srgb, var(--ms-success) 45%, transparent); border-radius: 8px; padding: 4px 8px; display: inline-block; }
+.ms-theme .review-view-page .rv-score.accept { background: color-mix(in srgb, var(--ms-warning) 12%, transparent); border: 1px solid color-mix(in srgb, var(--ms-warning) 45%, transparent); border-radius: 8px; padding: 4px 8px; display: inline-block; }
+.ms-theme .review-view-page .rv-score.poor { background: color-mix(in srgb, var(--ms-danger) 12%, transparent); border: 1px solid color-mix(in srgb, var(--ms-danger) 45%, transparent); border-radius: 8px; padding: 4px 8px; display: inline-block; }
+
+/* Attachments container */
+.ms-theme .review-view-page .rv-attachments { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Grid helper for explicit 2-col layouts */
+.ms-theme .review-view-page .rv-grid.rv-cols-2 { grid-template-columns: 1fr; }
+@media (min-width: 768px) {
+  .ms-theme .review-view-page .rv-grid.rv-cols-2 { grid-template-columns: 1fr 1fr; }
+}
+
+/* Responsive: stack header on small screens */
+@media (max-width: 575.98px) {
+  .ms-theme .review-view-page .rv-head { flex-direction: column; align-items: stretch; }
+  .ms-theme .review-view-page .rv-decision { align-items: flex-start; }
+}
